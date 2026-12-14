@@ -1,0 +1,164 @@
+
+/* =========================================
+   CHRISTMAS EFFECTS
+========================================= */
+
+#winterSnowLayer,
+#winterDecorationLayer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#winterSnowLayer {
+    z-index: 9995;
+}
+
+#winterDecorationLayer {
+    z-index: 9996;
+}
+
+/* SNOW PARTICLES */
+
+.winterFlake {
+    position: absolute;
+    top: -20px;
+    color: #e4faff;
+    font-size: var(--flake-size);
+    opacity: var(--flake-opacity);
+    text-shadow: 0 0 8px #8ceaff;
+    animation: winterFall var(--fall-time) linear
+               var(--fall-delay) infinite;
+    will-change: transform;
+}
+
+@keyframes winterFall {
+    from {
+        transform: translate3d(0, -5vh, 0) rotate(0deg);
+    }
+
+    to {
+        transform: translate3d(var(--drift), 110vh, 0)
+                   rotate(360deg);
+    }
+}
+
+/* CHRISTMAS DECORATIONS */
+
+.winterOrnament {
+    position: absolute;
+    font-size: 23px;
+    opacity: 0.8;
+    filter: drop-shadow(0 0 6px #8ceaff);
+    transform: translate(-50%, -50%);
+}
+
+/* =========================================
+   WINTER COMMAND PANEL
+========================================= */
+
+#winterControlPanel {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+
+    width: 205px;
+    padding: 10px;
+
+    z-index: 10000;
+
+    color: #d9f8ff;
+    background: rgba(3, 13, 21, 0.90);
+
+    border: 1px solid rgba(126, 221, 255, 0.65);
+    border-radius: 5px;
+
+    box-shadow:
+        0 0 12px rgba(80, 210, 255, 0.25),
+        inset 0 0 12px rgba(80, 210, 255, 0.08);
+
+    backdrop-filter: blur(8px);
+
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+#winterControlPanel * {
+    box-sizing: border-box;
+}
+
+.winterHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(126, 221, 255, 0.3);
+
+    color: #9beaff;
+}
+
+.winterButtons {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.winterButtons button {
+    flex: 1;
+
+    height: 32px;
+
+    color: #c9f5ff;
+    background: rgba(30, 100, 130, 0.20);
+
+    border: 1px solid rgba(126, 221, 255, 0.5);
+    border-radius: 3px;
+
+    font-size: 18px;
+    font-family: inherit;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.winterButtons button:hover:not(:disabled) {
+    background: rgba(65, 180, 220, 0.35);
+    box-shadow: 0 0 10px #55cfff;
+}
+
+.winterButtons button:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+}
+
+/* CLEAR BUTTON */
+
+#winterClear {
+    color: #ff9999;
+    border-color: rgba(255, 100, 100, 0.5);
+}
+
+#winterClear:hover:not(:disabled) {
+    background: rgba(180, 40, 40, 0.3);
+    box-shadow: 0 0 10px #ff5555;
+}
+
+#winterStatus {
+    margin-top: 9px;
+    color: #8bbbc9;
+    font-size: 9px;
+    text-align: center;
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 600px) {
+    #winterControlPanel {
+        right: 8px;
+        bottom: 8px;
+        width: 175px;
+    }
+}
